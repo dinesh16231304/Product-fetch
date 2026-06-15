@@ -1,0 +1,65 @@
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Product</title>
+        <style>
+            body{
+                display : flex;
+                flex-direction : column;
+                align-items : center;
+                justify-content: center;
+                background-color:skyblue;
+            }
+            input{
+                width: 500px;
+                height:50px;
+                margin: 10px;
+                padding: 5px;
+                border-radius: 5px;
+                border: 1px solid #ccc;
+            }
+            button{
+                padding: 10px 20px;
+                border-radius: 5px;
+                border: none;
+                background-color: #007BFF;
+                color: white;
+                cursor: pointer;
+            }
+            div#productInfo{
+                margin-top: 20px;
+                text-align: center;
+                border:none;
+                border-radius: 15px;
+                padding: 20px;
+                background-color: white;
+            }
+        </style>        
+    </head>
+    <body>
+        <h1 style="color:beige;font-style: oblique;font-size: xx-large;">Search Products</h1>
+        <input type="text" id="productId" placeholder="Enter product ID"><br>
+        <button onclick="fetchProduct()">Fetch Product</button>
+        <div id="productInfo"></div>
+        <script>
+            function fetchProduct() {
+                const productId = document.getElementById('productId').value;
+                fetch(`https://fakestoreapi.com/products/${productId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log(data);
+                        document.getElementById('productInfo').innerHTML = `
+                            <h2>${data.title}</h2>
+                            <img src="${data.image}" alt="${data.title}" width="200">
+                            <p>${data.description}</p>
+                            <p>Price: $${data.price}</p>
+                        `;
+                    });
+            }
+        </script>
+    </body>
+</html>
+
